@@ -1,0 +1,374 @@
+============================================================
+  ESTAÇÃO DA EMULAÇÃO - GUIA DE INSTALAÇÃO
+============================================================
+
+  AVISO IMPORTANTE
+  O arquivo .EXE (versão portátil) AINDA ESTÁ SENDO
+  DESENVOLVIDO E TESTADO. Por enquanto, a forma recomendada
+  de usar o programa é pelo "modo desenvolvimento" (módulos 4
+  e 5 abaixo), que é simples e usa o Node.js.
+  Quando o .EXE estiver estável, este guia será atualizado.
+
+
+ÍNDICE
+  Módulo 1  - Requisitos de hardware e sistema
+  Módulo 2  - Segurança: de onde baixar (links oficiais)
+  Módulo 3  - Instalar o Node.js
+  Módulo 4  - Baixar o projeto
+  Módulo 5  - Instalar e abrir o programa
+  Módulo 6  - Instalar os emuladores
+  Módulo 7  - Organizar as pastas
+  Módulo 8  - Primeira execução (assistente)
+  Módulo 9  - Gerar o .EXE (experimental)
+  Módulo 10 - Problemas comuns
+
+
+============================================================
+MÓDULO 1 - REQUISITOS DE HARDWARE E SISTEMA
+============================================================
+
+  Os valores abaixo são estimativas práticas. Os emuladores
+  (Dolphin, Cemu, Azahar etc.) costumam exigir MAIS do PC do
+  que o Estação da Emulação em si. Confira a página oficial
+  de cada emulador para os requisitos exatos.
+
+  Sistema operacional
+    - Windows 10 ou Windows 11, 64 bits (obrigatório).
+    - Windows 7 e 8 NÃO são suportados.
+
+  Para o Estação da Emulação (app)
+    - Processador: 64 bits, 2 núcleos ou mais.
+    - Memória RAM: mínimo 4 GB; recomendado 8 GB ou mais.
+    - Vídeo: qualquer placa/vídeo integrado que aceite
+      aceleração por hardware no Chrome/Edge (a interface é 3D
+      e usa efeitos de luz; PCs muito fracos podem engasgar).
+    - Tela: resolução mínima de 1000 x 640 (a janela abre
+      maximizada; recomendado 1280 x 720 ou maior).
+    - Espaço em disco: cerca de 1 GB livre para o modo
+      desenvolvimento (Node.js + dependências do projeto).
+
+  Para os emuladores (referência geral)
+    - GBA, SNES, DS, PS1 e N64: PCs simples costumam dar conta.
+    - GameCube e 3DS: PC intermediário, com placa de vídeo
+      dedicada ou um vídeo integrado recente.
+    - Wii U (Cemu): PC mais forte, 8 GB de RAM ou mais e placa
+      de vídeo com suporte a Vulkan/OpenGL moderno.
+
+  Armazenamento dos jogos
+    - Pode ser no SSD/HD do PC ou em pendrive/HD externo.
+    - Prefira SSD ou HD externo USB 3.0 para jogos grandes
+      (GameCube, 3DS, Wii U).
+
+  Controle (opcional)
+    - O app reconhece controles padrão (Xbox, etc.) pelo
+      navegador interno. Teclado e mouse funcionam sempre.
+
+
+============================================================
+MÓDULO 2 - SEGURANÇA: DE ONDE BAIXAR (LINKS OFICIAIS)
+============================================================
+
+  REGRA DE OURO: baixe SOMENTE dos links abaixo. Sites de
+  "download grátis", agregadores e anúncios que imitam o
+  botão de download são a principal fonte de vírus.
+
+  Dicas para não instalar vírus
+    - Digite o endereço você mesmo ou use os links deste guia.
+      Não clique em anúncios do Google ("Anúncio") para
+      baixar programas.
+    - Emuladores NUNCA precisam de instalador estranho,
+      "gerenciador de downloads" ou senha para abrir o zip.
+      A maioria é só um .zip ou .7z que você extrai.
+    - Desconfie de sites com nome parecido (ex.: dolphin
+      "emulator.com", cemu ".dev"): NÃO são os sites oficiais.
+    - Se o Windows SmartScreen avisar, confira se o arquivo
+      veio de um dos links oficiais antes de continuar.
+    - Mantenha o antivírus ligado e escaneie os arquivos
+      baixados (clique direito > Verificar).
+    - Nunca baixe ROMs de sites duvidosos: além de ilegal em
+      muitos casos, é o jeito mais comum de pegar vírus. Use
+      apenas jogos que você tem o direito de usar.
+
+  LINKS OFICIAIS
+  ------------------------------------------------------------
+  Node.js (obrigatório p/ modo desenvolvimento)
+      https://nodejs.org/
+      (pegue a versão marcada como "LTS")
+
+  Git (opcional, só se for clonar o repositório)
+      https://git-scm.com/
+
+  Visual C++ Redistributable x64 (da Microsoft; alguns
+  emuladores pedem, ex.: erro "vcruntime140_1.dll")
+      https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+  Emuladores (cada um no seu site oficial)
+      GameCube / Wii ... Dolphin ........ https://dolphin-emu.org/
+      Nintendo 3DS ..... Azahar ......... https://azahar-emu.org/
+                                          https://github.com/azahar-emu/azahar
+      Nintendo DS ...... melonDS ........ https://melonds.kuribo64.net/
+                                          https://github.com/melonDS-emu/melonDS
+      Wii U ............ Cemu ............ https://cemu.info/
+                                          https://github.com/cemu-project/Cemu
+      Nintendo 64 ...... RMG (Rosalie's Mupen GUI)
+                                          https://github.com/Rosalie241/RMG/releases
+      Super Nintendo ... Snes9x ......... https://github.com/snes9xgit/snes9x
+                                          (releases oficiais; o site snes9x.com
+                                          existe, mas está desatualizado)
+      Game Boy Advance . mGBA ........... https://mgba.io/downloads.html
+      PlayStation 1 .... DuckStation .... https://www.duckstation.org/
+                                          https://github.com/stenzek/duckstation/releases/tag/latest
+
+  Observações
+    - Dolphin: o site oficial é dolphin-emu.org. O endereço
+      "dolphin-emulator.com" NÃO tem relação com o projeto.
+    - Cemu: o site oficial é cemu.info (e o GitHub
+      cemu-project/Cemu). Outros sites com "Cemu" no nome não
+      são oficiais.
+    - Os emuladores são projetos independentes. A Estação da
+      Emulação não os distribui nem tem relação com eles.
+
+
+============================================================
+MÓDULO 3 - INSTALAR O NODE.JS
+============================================================
+
+  O Node.js é o que roda o programa no modo desenvolvimento.
+
+  1. Abra https://nodejs.org/ no navegador.
+  2. Baixe a versão "LTS" para Windows (instalador .msi, 64 bits).
+     Use a LTS mais recente (o projeto exige Node 18 ou mais
+     novo; recomendado usar a LTS atual).
+  3. Execute o instalador e vá clicando em "Next".
+     Deixe marcada a opção que adiciona o Node ao PATH.
+     NÃO precisa marcar a opção de instalar ferramentas extras
+     (Chocolatey/compiladores) - o projeto não precisa delas.
+  4. Reinicie o PowerShell (ou o PC) e teste:
+
+        node -v
+        npm -v
+
+     Se aparecerem números de versão (ex.: v22.x.x), deu certo.
+     O npm já vem junto com o Node.js.
+
+  Alternativa sem instalador (zip portátil)
+     Baixe o .zip do Node.js em nodejs.org, extraia numa pasta
+     (ex.: C:\Node) e, em cada PowerShell que abrir, rode:
+
+        $env:Path = "C:\Node;" + $env:Path
+
+
+============================================================
+MÓDULO 4 - BAIXAR O PROJETO
+============================================================
+
+  Opção A (mais fácil) - ZIP
+    1. Na página do projeto no GitHub, clique em
+       "Code" > "Download ZIP".
+    2. Extraia numa pasta simples, sem acentos e sem espaços
+       se possível. Exemplo: C:\EstacaoDaEmulacao
+
+  Opção B - Git
+        git clone <url-do-repositório>
+        cd estacao-da-emulacao
+
+  Baixe o projeto SOMENTE da página oficial do repositório
+  (o endereço será divulgado pelo criador). Cópias em outros
+  sites podem estar adulteradas.
+
+
+============================================================
+MÓDULO 5 - INSTALAR E ABRIR O PROGRAMA
+============================================================
+
+  Abra o PowerShell DENTRO da pasta do projeto
+  (na pasta, segure Shift + clique direito > "Abrir janela do
+  PowerShell aqui", ou use "cd C:\EstacaoDaEmulacao").
+
+  1. Instalar as dependências (só na primeira vez, precisa de
+     internet; leva alguns minutos):
+
+        npm install
+
+  2. Abrir o programa:
+
+        npm start
+
+  Da próxima vez basta repetir o passo 2.
+
+  Dica: crie um arquivo "Abrir Estacao.bat" na pasta do projeto
+  com o conteúdo abaixo e dê dois cliques para abrir:
+
+        @echo off
+        cd /d "%~dp0"
+        start "" /min cmd /c "npm start"
+
+  Se o Node.js foi instalado pelo zip portátil, inclua antes:
+        set PATH=C:\Node;%PATH%
+
+
+============================================================
+MÓDULO 6 - INSTALAR OS EMULADORES
+============================================================
+
+  Você só precisa dos emuladores dos consoles que quer usar.
+  Baixe cada um pelos links do Módulo 2 e extraia.
+
+  Passo a passo geral
+    1. Crie uma pasta só para os emuladores (veja Módulo 7).
+    2. Baixe o emulador (versão para Windows 64 bits).
+       Prefira a versão PORTÁTIL (zip/7z), que não precisa
+       instalar.
+    3. Extraia numa subpasta com o nome do emulador.
+    4. Abra o emulador UMA vez por conta própria para fazer a
+       configuração inicial dele (vídeo, som, controles).
+
+  Atenção por emulador
+    - Snes9x: se aparecer erro de "XAudio2", abra o emulador e
+      troque o "Sound Driver" para WASAPI ou DirectSound.
+    - DuckStation (PS1): precisa de uma BIOS de PlayStation que
+      você mesmo extraiu do SEU console. O projeto NÃO fornece
+      BIOS. A pasta padrão do DuckStation costuma ser
+      Documentos\DuckStation\bios.
+    - Cemu (Wii U): jogos em .wua ou .rpx funcionam direto.
+      Jogos .wud/.wux (criptografados) exigem o arquivo
+      "keys.txt" dentro da pasta do Cemu.
+    - Azahar (3DS): só aceita jogos .cci (e não .3ds).
+    - melonDS (DS): o app usa um truque de "pasta sem acento"
+      automaticamente se o caminho da ROM tiver acentos.
+    - RMG (N64): baixe a versão "Portable" (a versão instalável
+      também funciona, mas a portátil é mais simples).
+    - mGBA (GBA): pegue o pacote de 64 bits, portátil (.7z).
+
+
+============================================================
+MÓDULO 7 - ORGANIZAR AS PASTAS
+============================================================
+
+  Sugestão de organização (pode ser no PC ou num pendrive/HD
+  externo; as letras e nomes são só exemplos):
+
+    D:\Jogos\
+      Emuladores\
+        Dolphin\      (Dolphin.exe)
+        Azahar\       (azahar.exe)
+        melonDS\      (melonDS.exe)
+        Cemu\         (Cemu.exe)
+        RMG\          (RMG.exe)
+        Snes9x\       (snes9x-x64.exe)
+        mGBA\         (mGBA.exe)
+        DuckStation\  (duckstation-qt-x64-ReleaseLTCG.exe)
+      ROMS\
+        GameCube\     (.iso .rvz .gcm .ciso .gcz .wbfs)
+        3DS\          (.cci .cia .3dsx .cxi)
+        NDS\          (.nds .dsi)
+        WiiU\         (.wua .wud .wux .rpx)
+        N64\          (.z64 .n64 .v64)
+        SNES\         (.sfc .smc)
+        GBA\          (.gba)
+        PS1\          (.cue .chd .pbp .m3u .iso)
+
+  Regras simples
+    - Uma subpasta por console dentro de ROMS.
+    - Os nomes acima são reconhecidos automaticamente (maiúsculas
+      e minúsculas não importam). Se usar outros nomes, escolha
+      a pasta de cada console à mão no assistente.
+    - PS1 com vários discos: use arquivos .m3u ou .chd.
+    - Quanto mais curto e simples o caminho, menos problemas.
+
+
+============================================================
+MÓDULO 8 - PRIMEIRA EXECUÇÃO (ASSISTENTE)
+============================================================
+
+  Na primeira vez que abrir, aparece o assistente:
+
+    1. Onde ficam seus jogos?
+         - "No PC": pasta normal do computador.
+         - "Pendrive / HD externo": informe o NOME (label) da
+           unidade ou escolha na lista de unidades detectadas.
+           O app acha a unidade pelo nome, mesmo se a letra
+           mudar (ex.: de E: para F:).
+    2. Pasta dos emuladores: escolha a pasta "Emuladores".
+       O app procura os .exe lá dentro e mostra o que achou.
+       Se algum não for achado, use "Escolher .exe..." para
+       apontar o arquivo à mão.
+    3. Pasta das ROMs: escolha a pasta "ROMS" (com subpastas por
+       console) ou, em "Pastas separadas por console", escolha
+       uma pasta para cada console.
+    4. Clique em "Concluir e abrir a estante".
+
+  Você pode "Pular por enquanto" e configurar depois em:
+    engrenagem (S) > Geral > Assistente de configuração.
+
+  Se a unidade externa estiver desconectada, o app avisa e
+  tenta de novo sozinho (aperte R para tentar na hora).
+  Para refazer tudo do zero, apague o arquivo save.json (fica
+  na pasta "config" do projeto).
+
+
+============================================================
+MÓDULO 9 - GERAR O .EXE (EXPERIMENTAL)
+============================================================
+
+  ATENÇÃO: o .EXE ainda está em desenvolvimento e teste. Pode
+  haver falhas. Para uso no dia a dia, prefira o Módulo 5.
+
+  Na pasta do projeto:
+
+        npm install
+        npm run build
+
+  O arquivo final fica em:  dist\EstacaoDaEmulacao.exe
+  (versão portátil, não precisa instalar).
+
+  Observações
+    - O primeiro build baixa componentes e pode demorar.
+    - Se travar em "output file is locked for writing (maybe by
+      virus scanner)", o antivírus está segurando o arquivo.
+      Adicione uma exclusão para a pasta do projeto ou pause a
+      proteção em tempo real só durante o build.
+    - O .exe não é assinado digitalmente, então o Windows
+      SmartScreen pode mostrar um aviso na primeira abertura
+      ("Mais informações" > "Executar assim mesmo"). Só faça
+      isso com um .exe que VOCÊ gerou ou que veio do repositório
+      oficial.
+    - Ao usar o .exe, o games.json e o save.json ficam na mesma
+      pasta do .exe.
+
+
+============================================================
+MÓDULO 10 - PROBLEMAS COMUNS
+============================================================
+
+  "node não é reconhecido como comando"
+      Reinicie o PowerShell/PC depois de instalar o Node. Se
+      usou o zip portátil, rode a linha do $env:Path antes.
+
+  "npm install" falha ou fica muito lento
+      Verifique a internet; tente de novo. Evite pastas dentro
+      de OneDrive ou com caminho muito longo.
+
+  O jogo aparece, mas não abre
+      Confira se o emulador foi achado (assistente). Veja o
+      arquivo launch-log.txt na pasta "config": ele mostra o
+      comando que foi executado.
+
+  Capa não apareceu
+      O app baixa as capas da internet (libretro-thumbnails).
+      Sem internet, ou se o nome do arquivo for muito diferente
+      do nome oficial, coloque a imagem em config\covers\
+      com o nome <id-do-jogo>.png.
+
+  "Unidade externa ... não encontrada"
+      O pendrive/HD não está conectado, ou o nome (label) está
+      diferente do configurado. Reconecte e aperte R, ou refaça
+      o assistente.
+
+  Tela preta / interface travando
+      Atualize o driver de vídeo e feche programas pesados.
+      Tente fora do modo "tela cheia" (F11 alterna).
+
+
+  Fim do guia de instalação.
+============================================================

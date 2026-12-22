@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Estação da Emulação</title>
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bg"></div>
+  <div id="scene-art"></div>
+  <div id="tod"></div>
+  <canvas id="fx"></canvas>
+
+  <header id="topbar">
+    <div class="logo">ESTAÇÃO <b>DA EMULAÇÃO</b><small>frontend de emuladores</small></div>
+    <nav id="filters"></nav>
+    <div class="right">
+      <span id="clock"></span>
+      <button id="btn-config" title="Configurações (S)">⚙</button>
+      <button id="btn-fs" title="Tela cheia (F11)">⛶</button>
+      <button id="btn-quit" title="Sair">⏻</button>
+    </div>
+  </header>
+
+  <main id="stage"><div id="carousel"></div><div id="alt"></div></main>
+
+  <section id="info">
+    <div id="info-console"></div>
+    <h1 id="info-title"></h1>
+    <div id="info-meta"></div>
+    <button id="btn-play">▶&nbsp; JOGAR</button>
+  </section>
+
+  <div id="consoles"></div>
+
+  <div id="hint">
+    <span><kbd>←</kbd><kbd>→</kbd> navegar</span>
+    <span><kbd>Enter</kbd> jogar</span>
+    <span><kbd>Q</kbd><kbd>E</kbd> trocar console</span>
+    <span><kbd>S</kbd> configurações</span>
+    <span><kbd>F11</kbd> tela cheia</span>
+  </div>
+  <div id="counter"></div>
+
+  <div id="onboarding" class="off">
+    <div class="ob-card">
+      <div class="ob-head"><div class="ob-logo">ESTAÇÃO <b>DA EMULAÇÃO</b></div><div id="ob-title" class="ob-title">Vamos configurar?</div><div class="ob-sub">Leva 1 minuto. Você pode mudar tudo depois em ⚙ &gt; Geral.</div></div>
+
+      <section class="ob-step">
+        <h3><i>1</i> Onde ficam seus jogos?</h3>
+        <div class="ob-cards" id="ob-storage">
+          <button class="ob-opt" data-value="local"><b>💻 No PC</b><small>Pasta normal do computador (SSD/HD interno)</small></button>
+          <button class="ob-opt" data-value="external"><b>💾 Pendrive / HD externo</b><small>O app acha a unidade pelo nome, mesmo se a letra mudar</small></button>
+        </div>
+        <div id="ob-ext" class="ob-ext" hidden>
+          <label>Nome (label) da unidade
+            <div class="ob-line"><input id="ob-label" type="text" placeholder="Ex.: MEUS JOGOS" spellcheck="false"><select id="ob-drives"><option value="">Unidades detectadas…</option></select></div>
+          </label>
+        </div>
+      </section>
+
+      <section class="ob-step">
+        <h3><i>2</i> Pasta dos emuladores</h3>
+        <div class="ob-line"><input id="ob-emus" type="text" readonly placeholder="Nenhuma pasta escolhida"><button class="btn" id="ob-pick-emus">Escolher pasta…</button></div>
+        <small class="ob-hint">A pasta que tem Dolphin, mGBA, DuckStation, Cemu etc. O app procura os .exe dentro dela.</small>
+        <div id="ob-emu-list" class="ob-list"></div>
+      </section>
+
+      <section class="ob-step">
+        <h3><i>3</i> Pasta das ROMs</h3>
+        <div class="ob-line"><input id="ob-roms" type="text" readonly placeholder="Nenhuma pasta escolhida"><button class="btn" id="ob-pick-roms">Escolher pasta…</button></div>
+        <small class="ob-hint">Pasta principal com uma subpasta por console (GBA, N64, SNES, NDS, 3DS, WiiU, PS1…). Ou escolha pastas separadas abaixo.</small>
+        <details class="ob-adv"><summary>Pastas separadas por console (opcional)</summary><div id="ob-con-list" class="ob-list"></div></details>
+      </section>
+
+      <div class="ob-foot">
+        <button class="btn ghost" id="ob-skip">Pular por enquanto</button>
+        <button class="btn primary" id="ob-done">Concluir e abrir a estante</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="closed" class="off">
+    <div class="shutter"></div>
+    <div class="closed-box">
+      <div id="closed-title" class="sign"></div>
+      <div id="closed-sub"></div>
+      <div id="closed-hint">tentando de novo sozinho a cada poucos segundos · aperte <kbd>R</kbd> pra tentar agora</div>
+    </div>
+  </div>
+
+  <div id="settings" class="off">
+    <div class="panel">
+      <header>
+        <h2>Configurações</h2>
+        <button id="set-close" title="Fechar (Esc)">✕</button>
+      </header>
+      <div class="set-body">
+        <nav class="tabs">
+          <button data-tab="geral" class="active">Geral</button>
+          <button data-tab="biblioteca">Biblioteca</button>
+          <button data-tab="ambiente">Ambiente</button>
+          <button data-tab="consoles">Consoles</button>
+          <button data-tab="cartuchos">Cartuchos</button>
+          <button data-tab="emuladores">Emuladores</button>
+          <button data-tab="som">Som</button>
+        </nav>
+
+        <section data-pane="geral">
+          <label class="row"><span><b>Abrir em tela cheia</b><small>Já começa ocupando a tela toda.</small></span>
+            <input type="checkbox" class="switch" data-key="fullscreen"></label>
+          <div class="row"><span><b>Assistente de configuração</b><small>Mudar onde ficam os emuladores, as ROMs e a unidade externa (pendrive/HD).</small></span>
+            <button id="btn-onboarding" class="btn">Abrir assistente</button></div>
+          <div class="row"><span><b>Pasta de configuração</b><small id="set-paths"></small></span>
+            <button id="btn-open-config" class="btn">Abrir pasta</button></div>
+          <div class="row"><span><b>Procurar jogos novos</b><small>O app já acha sozinho os jogos que você põe nas pastas de ROMs (e os emuladores instalados). Ele confere sempre que você volta pra janela; o botão é pra forçar.</small></span>
+            <button id="btn-rescan" class="btn">Procurar agora</button></div>
+          <div class="row"><span><b>Biblioteca</b><small>Jogos, consoles e emuladores ficam no <code>games.json</code>. Suas escolhas e seu progresso ficam no <code>save.json</code>.</small></span></div>
+        </section>
+
+        <section data-pane="biblioteca" hidden>
+          <div class="cards" data-group="viewMode">
+            <button class="card" data-value="wheel"><i>🎡</i><b>Rodinha 3D</b><small>Carrossel com cartuchos girando</small></button>
+            <button class="card" data-value="bookshelf"><i>📚</i><b>Estante com Zoom</b><small>Prateleiras por console, zoom ao passar o mouse</small></button>
+            <button class="card" data-value="drawer"><i>🗄️</i><b>Gaveta Bagunçada</b><small>Tudo solto numa gaveta</small></button>
+            <button class="card" data-value="desk"><i>🧰</i><b>Mesa do Colecionador</b><small>Arraste e organize no tapete (fica salvo)</small></button>
+            <button class="card" data-value="gacha"><i>🎰</i><b>Máquina de Cartuchos</b><small>Aperte GIRAR (ou a tecla G) e deixe a sorte escolher</small></button>
+          </div>
+        </section>
+
+        <section data-pane="ambiente" hidden>
+          <div class="cards" data-group="scene">
+            <button class="card" data-value="default"><i>🌌</i><b>Clássico</b><small>O visual padrão</small></button>
+            <button class="card" data-value="room2000"><i>🛏️</i><b>Quarto Gamer Anos 2000</b><small>Parede escura, pôsteres, pisca-pisca e luminária</small></button>
+            <button class="card" data-value="space"><i>🚀</i><b>Espacial</b><small>Tudo flutuando entre estrelas</small></button>
+            <button class="card" data-value="station"><i>🚉</i><b>Estação Retrô</b><small>Cada console numa plataforma</small></button>
+          </div>
+          <label class="row"><span><b>Hora do dia dinâmica</b><small>Usa o relógio do PC: clarinho de dia, tom laranja no fim de tarde, azul à noite (e o LED do console brilha mais).</small></span>
+            <input type="checkbox" class="switch" data-key="dayCycle"></label>
+          <label class="row"><span><b>LED dinâmico (Quarto Gamer)</b><small>Só no cenário Quarto: a faixa de LED muda de cor conforme o console selecionado. GameCube azul, 3DS vermelho, N64 vermelho/amarelo/verde/azul…</small></span>
+            <input type="checkbox" class="switch" data-key="ledDynamic"></label>
+          <div class="row"><span><b>Clima</b><small>Partículas sutis por cima de tudo.</small></span></div>
+          <div class="cards small" data-group="weather">
+            <button class="card" data-value="none"><i>✨</i><b>Nada</b></button>
+            <button class="card" data-value="rain"><i>🌧️</i><b>Chuva</b></button>
+            <button class="card" data-value="dust"><i>🌫️</i><b>Poeira</b></button>
+          </div>
+        </section>
+
+        <section data-pane="consoles" hidden>
+          <div class="skin">
+            <div>
+              <h4>Console</h4>
+              <div class="pick" id="sk-pick"></div>
+              <div class="pv-wrap"><div class="pv" id="sk-pv"></div></div>
+              <div class="sk-hint">Dica: arraste os adesivos direto no console pra posicionar. Clique num adesivo pra editar.</div>
+            </div>
+            <div>
+              <h4>Cores prontas</h4>
+              <div class="presets" id="sk-presets"></div>
+              <h4>Cores personalizadas</h4>
+              <div class="colors">
+                <label>Carcaça <input type="color" id="sk-shell"></label>
+                <label>Botões e detalhes <input type="color" id="sk-btn"></label>
+                <label>LED de power <input type="color" id="sk-led"></label>
+                <label>Luz da dobradiça <input type="color" id="sk-hinge"></label>
+              </div>
+              <div class="swatches" id="sk-led-sw" title="LED de power"></div>
+              <h4>Adesivos</h4>
+              <div class="stk-pal" id="sk-stk"></div>
+              <div class="stk-ctl" id="sk-stk-ctl" hidden>
+                <span>Tamanho</span><input type="range" class="slider" id="sk-stk-size" min="40" max="320" step="5">
+                <span>Giro</span><input type="range" class="slider" id="sk-stk-rot" min="-180" max="180" step="5">
+                <span>Cor</span><input type="color" id="sk-stk-color">
+                <div class="full"><button class="btn" id="sk-stk-del">Remover adesivo</button></div>
+              </div>
+              <div class="skin-actions">
+                <button class="btn" id="sk-stk-folder">Abrir pasta de adesivos</button>
+                <button class="btn" id="sk-reset">Restaurar padrão</button>
+              </div>
+              <label class="row"><span><b>Tela Viva</b><small>A tela do console acende com o título do jogo antes do emulador abrir.</small></span>
+                <input type="checkbox" class="switch" data-key="liveScreen"></label>
+            </div>
+          </div>
+        </section>
+
+        <section data-pane="cartuchos" hidden>
+          <div class="row"><span><b>Super Nintendo</b><small>Clássico usa cartuchos. Baby troca o console pela versão mini e, no lugar dos cartuchos, aparece uma TV mostrando a imagem do jogo.</small></span></div>
+          <div class="cards small" data-group="snesStyle">
+            <button class="card" data-value="classic"><i>🎮</i><b>Clássico</b><small>Cartuchos</small></button>
+            <button class="card" data-value="baby"><i>📺</i><b>Baby</b><small>Console mini + TV</small></button>
+          </div>
+          <div class="row"><span><b>Game Boy Advance</b><small>Clássico (horizontal) ou GBA SP (de abrir). Os cartuchos são os mesmos.</small></span></div>
+          <div class="cards small" data-group="gbaStyle">
+            <button class="card" data-value="classic"><i>🟣</i><b>Clássico</b><small>Horizontal</small></button>
+            <button class="card" data-value="sp"><i>📱</i><b>GBA SP</b><small>De abrir, prateado</small></button>
+          </div>
+          <div class="row"><span><b>Nintendo 64</b><small>Cartuchos cinza ou translúcidos (dá pra ver a placa por dentro).</small></span></div>
+          <div class="cards small" data-group="n64Style">
+            <button class="card" data-value="default"><i>⬛</i><b>Cinza</b><small>O clássico</small></button>
+            <button class="card" data-value="clear"><i>🔮</i><b>Translúcido</b><small>Fumê, todos os jogos</small></button>
+          </div>
+          <div class="row"><span><b>Cartucho de cada jogo</b><small>Cor própria (dourado, colorido, translúcido...) e capa japonesa, quando o jogo tiver.</small></span></div>
+          <div id="cart-list"></div>
+        </section>
+
+        <section data-pane="emuladores" hidden>
+          <div id="emu-list"></div>
+          <div class="row"><span><b>Dica</b><small>Os caminhos dos emuladores ficam no <code>games.json</code>. Aqui você só mexe no comportamento deles.</small></span></div>
+        </section>
+
+        <section data-pane="som" hidden>
+          <label class="row"><span><b>Sons ligados</b><small>Cliques ao navegar e ao encaixar o cartucho.</small></span>
+            <input type="checkbox" class="switch" data-key="sound"></label>
+          <label class="row"><span><b>Volume</b><small id="set-vol-label"></small></span>
+            <input type="range" min="0" max="100" step="5" data-key="volume" class="slider"></label>
+          <div class="row"><span><b>Pacote de som</b><small>Console moderno (atual). Zelda e Kirby chegam depois.</small></span><em>em breve</em></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="fade"><img id="fade-bg" alt="" style="display:none"><img id="fade-cover" alt="" style="display:none"><div id="fade-text"></div></div>
+  <div id="toast"></div>
+
+  <script src="consoles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

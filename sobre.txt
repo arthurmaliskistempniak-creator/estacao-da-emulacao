@@ -1,0 +1,329 @@
+============================================================
+  ESTAÇÃO DA EMULAÇÃO - SOBRE O PROGRAMA
+============================================================
+
+ÍNDICE
+  Módulo 1  - O que é
+  Módulo 2  - Quem criou
+  Módulo 3  - Por que foi criado
+  Módulo 4  - Consoles e emuladores reconhecidos
+  Módulo 5  - Reconhecimento automático de jogos
+  Módulo 6  - Capas e arte dos jogos
+  Módulo 7  - Personalização dos consoles
+  Módulo 8  - Cartuchos e discos
+  Módulo 9  - Modos de biblioteca
+  Módulo 10 - Cenários e ambiente
+  Módulo 11 - Controles e atalhos
+  Módulo 12 - Ferramentas
+  Módulo 13 - Tecnologia
+  Módulo 14 - Licença e aviso legal
+  Módulo 15 - Estado do projeto
+
+
+============================================================
+MÓDULO 1 - O QUE É
+============================================================
+
+  A Estação da Emulação é um FRONTEND de emuladores para
+  Windows: uma "estante" bonita e animada que organiza os seus
+  jogos e abre cada um no emulador certo.
+
+  Como funciona, em uma frase:
+    você escolhe um jogo na estante 3D, o cartucho (ou disco)
+    gira, encaixa no console desenhado embaixo da tela e, logo
+    depois, o emulador abre e carrega o jogo.
+
+  Visual: modo escuro, transições suaves, luzes e sons de
+  console. Tudo é configurável sem mexer em código.
+
+  O programa NÃO é um emulador. Ele não roda jogos sozinho:
+  ele chama os emuladores que você instalou.
+
+
+============================================================
+MÓDULO 2 - QUEM CRIOU
+============================================================
+
+  Criador: :3 - Arthur M.
+
+  Projeto independente, feito por um fã de jogos e de
+  emulação. Contribuições e sugestões são bem-vindas depois
+  que o repositório público estiver aberto.
+
+
+============================================================
+MÓDULO 3 - POR QUE FOI CRIADO
+============================================================
+
+  A ideia nasceu de uma vontade simples: ter uma forma mais
+  bonita e nostálgica de abrir os jogos dos emuladores, sem
+  ficar procurando arquivo em pasta e abrindo vários programas
+  diferentes.
+
+  Objetivos do projeto
+    - Reunir vários consoles e emuladores num só lugar.
+    - Dar a sensação de "locadora": pegar a fita ou o disco na
+      estante e colocar no console.
+    - Funcionar a partir de um PC ou de um pendrive/HD externo.
+    - Ser fácil de ampliar: novos jogos, consoles e emuladores
+      entram por um arquivo de configuração (games.json).
+    - Ser aberto e gratuito, para qualquer pessoa usar.
+
+
+============================================================
+MÓDULO 4 - CONSOLES E EMULADORES RECONHECIDOS
+============================================================
+
+  CONSOLE            EMULADOR (padrão)        FORMATOS DE JOGO
+  ----------------   ----------------------   ---------------------
+  GameCube           Dolphin                  .iso .gcm .rvz .ciso
+                                              .gcz .wbfs
+  Nintendo 3DS       Azahar                   .cci .3ds .cia .3dsx
+                                              .cxi
+  Nintendo DS        melonDS                  .nds .dsi
+  Wii U              Cemu                     .wua .wud .wux .rpx
+  Nintendo 64        RMG (Rosalie's Mupen     .z64 .n64 .v64
+                     GUI)
+  Super Nintendo     Snes9x                   .sfc .smc .fig .swc
+  Game Boy Advance   mGBA                     .gba
+  PlayStation 1      DuckStation              .cue .chd .pbp .m3u
+                                              .iso
+
+  Observações
+    - Cada console tem seu emulador padrão, mas você pode
+      trocar ou adicionar outros editando o games.json
+      (nome do .exe, argumentos de linha de comando, tela
+      cheia automática).
+    - O app procura o .exe do emulador sozinho dentro da pasta
+      de emuladores escolhida (até 3 níveis de subpasta).
+    - Dá para escolher o .exe de cada emulador manualmente.
+    - Mais consoles (Game Boy, Mega Drive etc.) podem ser
+      adicionados no futuro; o sistema de configuração já
+      aceita novos consoles.
+    - O programa não inclui emuladores, ROMs, BIOS nem chaves.
+
+
+============================================================
+MÓDULO 5 - RECONHECIMENTO AUTOMÁTICO DE JOGOS
+============================================================
+
+  - Você escolhe as pastas de ROMs no assistente.
+  - O app varre as pastas e transforma o nome do arquivo em
+    título (limpa parênteses, regiões, "(USA)", ", The" etc.).
+  - Jogos novos aparecem sozinhos quando você volta para a
+    janela do app, ou ao clicar em "Procurar agora".
+  - Jogos de vários discos (PS1) são agrupados por título.
+  - Jogos listados no games.json sem ROM aparecem como
+    "ainda sem ROM" e ganham o arquivo assim que você o colocar
+    na pasta certa.
+  - Ordem: consoles na ordem GameCube, 3DS, DS, Wii U, N64,
+    SNES, GBA, PS1 (configurável) e jogos em ordem alfabética
+    dentro de cada console.
+
+
+============================================================
+MÓDULO 6 - CAPAS E ARTE DOS JOGOS
+============================================================
+
+  Capas automáticas
+    - As capas são baixadas do catálogo aberto
+      "libretro-thumbnails" e guardadas no computador
+      (pasta config\covers). Depois de baixadas, funcionam sem
+      internet.
+    - O app tenta casar o nome do arquivo com o nome do
+      catálogo, mesmo que haja pequenas diferenças.
+
+  Capa manual
+    - Coloque uma imagem em config\covers\<id-do-jogo>.png
+      (também aceita .jpg e .webp).
+    - Ou use "coverUrl" (link direto) ou "coverName" (nome no
+      catálogo) no jogo, dentro do games.json.
+    - "coverOverrides" no games.json aplica uma capa a todos os
+      jogos cujo nome combine com um texto/expressão.
+
+  Arte do disco/cartucho
+    - Em alguns jogos a arte impressa no disco ou cartucho é
+      diferente da capa da caixa. Coloque essa arte em
+      config\covers\<id-do-jogo>-art.png (ou "artUrl").
+    - A arte do cartucho/disco vale para a mídia na estante; a
+      capa da caixa aparece na tela de "iniciando jogo".
+
+  Capa japonesa
+    - Jogos com capa japonesa cadastrada podem alternar para
+      ela (cartucho de N64 com etiqueta branca, por exemplo).
+
+
+============================================================
+MÓDULO 7 - PERSONALIZAÇÃO DOS CONSOLES
+============================================================
+
+  Em engrenagem (S) > Consoles, para cada console:
+
+    - Cores prontas e cores personalizadas
+        * Carcaça
+        * Botões e detalhes
+        * LED de power
+        * Luz da dobradiça / fenda
+    - Adesivos: coloque imagens (PNG, JPG, SVG, WEBP, GIF) na
+      pasta de adesivos (botão "Abrir pasta de adesivos") e
+      arraste direto no console. Dá para mudar tamanho, giro
+      e cor, e remover.
+    - Restaurar padrão: volta o console ao visual original.
+    - Tela Viva: a tela do console acende mostrando o título do
+      jogo antes de o emulador abrir (liga/desliga).
+
+  Variações de console (em engrenagem > Cartuchos)
+    - Super Nintendo: Clássico (cartuchos) ou Baby (console
+      mini com uma TV 16:10 mostrando a imagem dos jogos).
+    - Game Boy Advance: Clássico (horizontal) ou GBA SP
+      (de abrir, prateado).
+    - Nintendo 64: cartuchos cinza ou translúcidos (dá para
+      ver a placa por dentro).
+
+  Todas as escolhas ficam salvas no save.json.
+
+
+============================================================
+MÓDULO 8 - CARTUCHOS E DISCOS
+============================================================
+
+  Cada mídia é desenhada no formato real do console:
+    - N64, SNES, GBA, DS, 3DS: cartuchos, cada um com seu
+      formato (por exemplo, o 3DS tem a pontinha quadrada na
+      lateral; o DS é preto e menor; o GBA é largo com pé
+      estreito).
+    - GameCube: mini disco de 8 cm com faixa preta.
+    - Wii U: disco de 12 cm de bordas arredondadas (entra pela
+      fenda do console).
+    - PS1: disco prateado com parte de baixo escura.
+
+  Cores especiais por jogo
+    - Por padrão o cartucho segue o padrão do console. Cores
+      próprias só existem para jogos que tiveram versão real
+      colorida (por exemplo, cartuchos translúcidos de alguns
+      Pokémon de GBA, ou o cartucho dourado de Zelda no N64).
+    - É configurável por jogo com "variants" e "defaultStyle"
+      no games.json.
+    - Jogos sem ROM aparecem como cartucho de feira escrito à
+      caneta.
+
+
+============================================================
+MÓDULO 9 - MODOS DE BIBLIOTECA
+============================================================
+
+  Em engrenagem > Biblioteca:
+    - Rodinha 3D: carrossel com as mídias girando.
+    - Estante com Zoom: prateleiras por console; zoom ao
+      passar o mouse.
+    - Gaveta Bagunçada: tudo solto numa gaveta.
+    - Mesa do Colecionador: arraste e organize no tapete (a
+      posição fica salva).
+    - Máquina de Cartuchos: aperte GIRAR (tecla G) e deixe a
+      sorte escolher o jogo.
+
+
+============================================================
+MÓDULO 10 - CENÁRIOS E AMBIENTE
+============================================================
+
+  Em engrenagem > Ambiente:
+    - Cenários: Clássico, Quarto Gamer Anos 2000 (parede escura,
+      pôsteres, pisca-pisca e luminária), Espacial e Estação
+      Retrô.
+    - Hora do dia dinâmica: usa o relógio do PC (claro de dia,
+      laranja no fim da tarde, azul à noite).
+    - Clima: nada, chuva ou poeira.
+    - LED Dinâmico (no cenário Quarto): a cor do LED do quarto
+      muda de acordo com o console selecionado.
+    - Som: cliques e efeitos ao navegar e ao encaixar a mídia;
+      controle de volume (mais pacotes de som estão planejados).
+
+
+============================================================
+MÓDULO 11 - CONTROLES E ATALHOS
+============================================================
+
+  Teclado
+    Setas ....... navegar
+    Enter/Espaço  jogar
+    Q / E ....... trocar de console (também PageUp/PageDown)
+    S ........... abrir configurações
+    G ........... girar a máquina (modo Máquina de Cartuchos)
+    Home / End .. primeiro / último jogo
+    F11 ......... tela cheia
+    R ........... tentar de novo (unidade externa ausente)
+
+  Mouse: clique para selecionar e jogar.
+  Controle (gamepad): navegação e confirmação pelo controle,
+  quando conectado.
+
+
+============================================================
+MÓDULO 12 - FERRAMENTAS
+============================================================
+
+  - Assistente de primeira execução: escolhe onde estão os
+    jogos (PC ou unidade externa), a pasta de emuladores e as
+    de ROMs. Pode ser reaberto em engrenagem > Geral.
+  - Unidade externa por NOME: acha pendrive/HD pelo label, não
+    pela letra. Se não achar, avisa e tenta sozinho de novo.
+  - Aba "Emuladores": liga tela cheia por emulador, argumentos
+    extras, abrir o emulador "puro" (para configurá-lo) e
+    mostrar o arquivo na pasta.
+  - Tela cheia da estante (F11) e opção de iniciar em tela cheia.
+  - O app NÃO se minimiza ao abrir o emulador (opcional via
+    configuração), e ao iniciar um jogo mostra a capa grande
+    até o emulador abrir; depois fica com o aviso "Feche o
+    emulador pra voltar pra estante".
+  - Workaround automático de caminhos com acento para o melonDS.
+  - Registro de lançamentos (launch-log.txt) e de capas
+    (cover-log.txt) para diagnosticar problemas.
+  - Configuração em arquivos simples:
+      games.json = consoles, emuladores e jogos personalizados
+      save.json  = suas escolhas (cores, modo, cenário...)
+
+
+============================================================
+MÓDULO 13 - TECNOLOGIA
+============================================================
+
+  - Electron (interface em HTML/CSS/JavaScript dentro de um
+    aplicativo de Windows).
+  - Cartuchos e discos feitos em CSS 3D; consoles desenhados em
+    SVG e coloridos por variáveis (por isso são personalizáveis).
+  - Node.js para rodar e empacotar o projeto.
+  - Capas: catálogo aberto libretro-thumbnails.
+  - Sem telemetria: o app só acessa a internet para baixar capas.
+
+
+============================================================
+MÓDULO 14 - LICENÇA E AVISO LEGAL
+============================================================
+
+  - Licença do programa: MIT (veja o arquivo LICENSE). Você
+    pode usar, copiar, modificar e distribuir, mantendo o aviso
+    de copyright.
+  - O programa NÃO inclui nem distribui ROMs, BIOS, chaves de
+    criptografia ou emuladores. Use apenas jogos e arquivos
+    que você tenha o direito de usar (por exemplo, backups dos
+    seus próprios jogos).
+  - Nintendo, Sony e demais marcas citadas pertencem aos seus
+    donos. Este projeto é independente e sem afiliação.
+  - Cada emulador tem sua própria licença e seus próprios
+    desenvolvedores.
+
+
+============================================================
+MÓDULO 15 - ESTADO DO PROJETO
+============================================================
+
+  - Versão do app (modo desenvolvimento): 1.0.0
+  - O arquivo .EXE (versão portátil) AINDA ESTÁ EM
+    DESENVOLVIMENTO E TESTES.
+  - Em planejamento: mais pacotes de som, busca e sorteio de
+    jogos, modo controle completo, estante com selos
+    (lacrado / mais jogados / zerado) e mais consoles.
+
+  Obrigado por usar a Estação da Emulação! :3
+============================================================

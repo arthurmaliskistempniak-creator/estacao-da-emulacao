@@ -1,0 +1,185 @@
+{
+  "_leia-me": "Biblioteca de jogos: com autoScan ligado, o app acha sozinho as ROMs nas pastas escolhidas no assistente (⚙ > Geral). Só adicione jogos aqui pra personalizar (título, capa, argumentos). Exemplo: {\"id\":\"meu-jogo\",\"console\":\"gba\",\"title\":\"Meu Jogo\",\"rom\":\"Meu Jogo.gba\",\"coverName\":\"Nome exato no libretro-thumbnails\"}",
+  "settings": {
+    "fullscreen": false,
+    "autoScan": true
+  },
+  "emulators": {
+    "dolphin": {
+      "name": "Dolphin",
+      "args": [
+        "-b",
+        "-e",
+        "{rom}"
+      ],
+      "fullscreenArgs": [
+        "-C",
+        "Dolphin.Display.Fullscreen=True"
+      ],
+      "exeName": "Dolphin.exe"
+    },
+    "azahar": {
+      "name": "Azahar",
+      "args": [
+        "{rom}"
+      ],
+      "fullscreenArgs": [
+        "-f"
+      ],
+      "exeName": "azahar.exe"
+    },
+    "melonds": {
+      "name": "melonDS",
+      "args": [
+        "{rom}"
+      ],
+      "asciiPath": true,
+      "fullscreenArgs": [
+        "-f"
+      ],
+      "exeName": "melonDS.exe"
+    },
+    "snes9x": {
+      "name": "Snes9x",
+      "exeName": [
+        "snes9x-x64.exe",
+        "snes9x.exe"
+      ],
+      "args": [
+        "{rom}"
+      ],
+      "fullscreenArgs": [
+        "-fullscreen"
+      ]
+    },
+    "rmg": {
+      "name": "Rosalie's Mupen GUI",
+      "exeName": "RMG.exe",
+      "args": [
+        "-q",
+        "{rom}"
+      ],
+      "fullscreenArgs": [
+        "-f"
+      ]
+    },
+    "mgba": {
+      "name": "mGBA",
+      "exeName": [
+        "mGBA.exe",
+        "mgba-qt.exe"
+      ],
+      "args": [
+        "{rom}"
+      ],
+      "fullscreenArgs": [
+        "-f"
+      ]
+    },
+    "duckstation": {
+      "name": "DuckStation",
+      "exeName": [
+        "duckstation-qt-x64-ReleaseLTCG.exe",
+        "duckstation-qt-x64.exe",
+        "duckstation-qt.exe"
+      ],
+      "args": [
+        "-batch",
+        "--",
+        "{rom}"
+      ],
+      "fullscreenArgs": [
+        "-fullscreen"
+      ]
+    },
+    "cemu": {
+      "name": "Cemu (Wii U)",
+      "exeName": "Cemu.exe",
+      "args": [
+        "-g",
+        "{rom}"
+      ],
+      "fullscreenArgs": [
+        "-f"
+      ]
+    }
+  },
+  "consoles": {
+    "gamecube": {
+      "name": "Nintendo GameCube",
+      "short": "GAMECUBE",
+      "art": "gamecube",
+      "media": "disc",
+      "emulator": "dolphin",
+      "accent": "#8b6cff",
+      "coverSystem": "Nintendo - GameCube"
+    },
+    "3ds": {
+      "name": "Nintendo 3DS",
+      "short": "3DS",
+      "art": "3ds",
+      "media": "cart",
+      "emulator": "azahar",
+      "accent": "#ff4057",
+      "coverSystem": "Nintendo - Nintendo 3DS",
+      "scanIgnore": [
+        "tmc-3ds"
+      ]
+    },
+    "ds": {
+      "name": "Nintendo DS",
+      "short": "DS",
+      "art": "ds",
+      "media": "cart",
+      "emulator": "melonds",
+      "accent": "#4db5ff",
+      "coverSystem": "Nintendo - Nintendo DS"
+    },
+    "wiiu": {
+      "name": "Wii U",
+      "short": "WII U",
+      "art": "wiiu",
+      "media": "disc",
+      "emulator": "cemu",
+      "accent": "#2fb8ff",
+      "coverSystem": "Nintendo - Wii U"
+    },
+    "n64": {
+      "name": "Nintendo 64",
+      "short": "N64",
+      "art": "n64",
+      "media": "cart",
+      "emulator": "rmg",
+      "accent": "#35c26b",
+      "coverSystem": "Nintendo - Nintendo 64"
+    },
+    "snes": {
+      "name": "Super Nintendo",
+      "short": "SNES",
+      "art": "snes",
+      "media": "cart",
+      "emulator": "snes9x",
+      "accent": "#ffb020",
+      "coverSystem": "Nintendo - Super Nintendo Entertainment System"
+    },
+    "gba": {
+      "name": "Game Boy Advance",
+      "short": "GBA",
+      "art": "gba",
+      "media": "cart",
+      "emulator": "mgba",
+      "accent": "#8f7bff",
+      "coverSystem": "Nintendo - Game Boy Advance"
+    },
+    "ps1": {
+      "name": "PlayStation",
+      "short": "PS1",
+      "art": "ps1",
+      "media": "disc",
+      "emulator": "duckstation",
+      "accent": "#5b8cff",
+      "coverSystem": "Sony - PlayStation"
+    }
+  },
+  "games": []
+}

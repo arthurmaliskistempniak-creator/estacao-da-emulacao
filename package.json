@@ -1,0 +1,42 @@
+{
+  "name": "estacao-da-emulacao",
+  "version": "1.0.0",
+  "description": "Estação da Emulação - frontend de emuladores para PC (estante 3D de cartuchos e discos)",
+  "main": "main.js",
+  "author": "Estação da Emulação contributors",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "io.github.estacaodaemulacao.app",
+    "productName": "EstacaoDaEmulacao",
+    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "covers.js",
+      "scan.js",
+      "renderer/**/*",
+      "config/games.json",
+      "package.json"
+    ],
+    "win": {
+      "target": ["portable"],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "EstacaoDaEmulacao.exe"
+    }
+  }
+}
