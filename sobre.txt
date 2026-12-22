@@ -322,8 +322,7 @@ MÓDULO 15 - ESTADO DO PROJETO
 ============================================================
 
   - Versão do app (modo desenvolvimento): 1.0.0
-  - O arquivo .EXE (versão portátil) AINDA ESTÁ EM
-    DESENVOLVIMENTO E TESTES.
+  - O arquivo .EXE (versão portátil) já definida
   - Em planejamento: mais pacotes de som, busca e sorteio de
     jogos, modo controle completo, estante com selos
     (lacrado / mais jogados / zerado) e mais consoles.
