@@ -2,25 +2,29 @@
   ESTAÇÃO DA EMULAÇÃO - GUIA DE INSTALAÇÃO
 ============================================================
 
-  AVISO IMPORTANTE
-  O arquivo .EXE (versão portátil) AINDA ESTÁ SENDO
-  DESENVOLVIDO E TESTADO. Por enquanto, a forma recomendada
-  de usar o programa é pelo "modo desenvolvimento" (módulos 4
-  e 5 abaixo), que é simples e usa o Node.js.
-  Quando o .EXE estiver estável, este guia será atualizado.
+  VERSÃO 1.0.0 - PRIMEIRA RELEASE
+  O programa é um .EXE pronto para usar, na página "Releases"
+  do projeto no GitHub. Não precisa instalar nada além dos
+  emuladores dos consoles que você quer usar.
+  É a primeira versão: ainda podem existir falhas. Se algo der
+  errado, avise pela aba "Issues" do GitHub.
+
+  RESUMO
+    1. Baixe o .zip na página Releases e extraia a pasta toda.
+    2. Abra o EstacaoDaEmulacao.exe.
+    3. Instale os emuladores (Módulo 4) e organize as pastas
+       (Módulo 5).
+    4. Siga o assistente da primeira execução (Módulo 6).
 
 
 ÍNDICE
-  Módulo 1  - Requisitos de hardware e sistema
-  Módulo 2  - Segurança: de onde baixar (links oficiais)
-  Módulo 3  - Instalar o Node.js
-  Módulo 4  - Baixar o projeto
-  Módulo 5  - Instalar e abrir o programa
-  Módulo 6  - Instalar os emuladores
-  Módulo 7  - Organizar as pastas
-  Módulo 8  - Primeira execução (assistente)
-  Módulo 9  - Gerar o .EXE (experimental)
-  Módulo 10 - Problemas comuns
+  Módulo 1 - Requisitos de hardware e sistema
+  Módulo 2 - Segurança: de onde baixar (links oficiais)
+  Módulo 3 - Baixar o programa
+  Módulo 4 - Instalar os emuladores
+  Módulo 5 - Organizar as pastas
+  Módulo 6 - Primeira execução (assistente)
+  Módulo 7 - Problemas comuns
 
 
 ============================================================
@@ -44,8 +48,8 @@ MÓDULO 1 - REQUISITOS DE HARDWARE E SISTEMA
       e usa efeitos de luz; PCs muito fracos podem engasgar).
     - Tela: resolução mínima de 1000 x 640 (a janela abre
       maximizada; recomendado 1280 x 720 ou maior).
-    - Espaço em disco: cerca de 1 GB livre para o modo
-      desenvolvimento (Node.js + dependências do projeto).
+    - Espaço em disco: algumas centenas de MB para o programa
+      (fora os emuladores e os jogos).
 
   Para os emuladores (referência geral)
     - GBA, SNES, DS, PS1 e N64: PCs simples costumam dar conta.
@@ -91,13 +95,6 @@ MÓDULO 2 - SEGURANÇA: DE ONDE BAIXAR (LINKS OFICIAIS)
 
   LINKS OFICIAIS
   ------------------------------------------------------------
-  Node.js (obrigatório p/ modo desenvolvimento)
-      https://nodejs.org/
-      (pegue a versão marcada como "LTS")
-
-  Git (opcional, só se for clonar o repositório)
-      https://git-scm.com/
-
   Visual C++ Redistributable x64 (da Microsoft; alguns
   emuladores pedem, ex.: erro "vcruntime140_1.dll")
       https://aka.ms/vs/17/release/vc_redist.x64.exe
@@ -130,95 +127,42 @@ MÓDULO 2 - SEGURANÇA: DE ONDE BAIXAR (LINKS OFICIAIS)
 
 
 ============================================================
-MÓDULO 3 - INSTALAR O NODE.JS
+MÓDULO 3 - BAIXAR O PROGRAMA
 ============================================================
 
-  O Node.js é o que roda o programa no modo desenvolvimento.
+  1. Abra a página oficial do projeto:
+         https://github.com/arthurmaliskistempniak-creator/estacao-da-emulacao
+  2. Clique em "Releases" (lado direito da página) e abra a
+     versão mais recente.
+  3. Em "Assets", baixe o arquivo .zip
+     (ex.: EstacaoDaEmulacao-v1.0.0-win.zip).
+  4. Clique com o botão direito no .zip > "Extrair tudo...".
+     Extraia a pasta INTEIRA (não rode de dentro do zip) e
+     coloque em um lugar simples, como C:\EstacaoDaEmulacao.
+  5. Abra o EstacaoDaEmulacao.exe.
 
-  1. Abra https://nodejs.org/ no navegador.
-  2. Baixe a versão "LTS" para Windows (instalador .msi, 64 bits).
-     Use a LTS mais recente (o projeto exige Node 18 ou mais
-     novo; recomendado usar a LTS atual).
-  3. Execute o instalador e vá clicando em "Next".
-     Deixe marcada a opção que adiciona o Node ao PATH.
-     NÃO precisa marcar a opção de instalar ferramentas extras
-     (Chocolatey/compiladores) - o projeto não precisa delas.
-  4. Reinicie o PowerShell (ou o PC) e teste:
-
-        node -v
-        npm -v
-
-     Se aparecerem números de versão (ex.: v22.x.x), deu certo.
-     O npm já vem junto com o Node.js.
-
-  Alternativa sem instalador (zip portátil)
-     Baixe o .zip do Node.js em nodejs.org, extraia numa pasta
-     (ex.: C:\Node) e, em cada PowerShell que abrir, rode:
-
-        $env:Path = "C:\Node;" + $env:Path
-
-
-============================================================
-MÓDULO 4 - BAIXAR O PROJETO
-============================================================
-
-  Página oficial do projeto:
-      https://github.com/arthurmaliskistempniak-creator/estacao-da-emulacao
-
-  Opção A (mais fácil) - ZIP
-    1. Abra a página acima e clique em
-       "Code" > "Download ZIP".
-    2. Extraia numa pasta simples, sem acentos e sem espaços
-       se possível. Exemplo: C:\EstacaoDaEmulacao
-
-  Opção B - Git
-        git clone https://github.com/arthurmaliskistempniak-creator/estacao-da-emulacao.git
-        cd estacao-da-emulacao
-
-  Baixe o projeto SOMENTE da página oficial do repositório
-  (endereço acima). Cópias em outros sites podem estar
-  adulteradas.
+  Observações
+    - Baixe SOMENTE pela página oficial acima. Cópias em outros
+      sites podem estar adulteradas.
+    - O .exe não é assinado digitalmente, então o Windows
+      SmartScreen pode mostrar um aviso na primeira abertura:
+      clique em "Mais informações" > "Executar assim mesmo".
+      Faça isso só com o arquivo baixado da página oficial.
+    - O programa guarda as suas configurações (save.json), a
+      lista de jogos (games.json), as capas e o launch-log.txt
+      na própria pasta, ao lado do .exe. Para "desinstalar",
+      basta apagar a pasta.
 
 
 ============================================================
-MÓDULO 5 - INSTALAR E ABRIR O PROGRAMA
-============================================================
-
-  Abra o PowerShell DENTRO da pasta do projeto
-  (na pasta, segure Shift + clique direito > "Abrir janela do
-  PowerShell aqui", ou use "cd C:\EstacaoDaEmulacao").
-
-  1. Instalar as dependências (só na primeira vez, precisa de
-     internet; leva alguns minutos):
-
-        npm install
-
-  2. Abrir o programa:
-
-        npm start
-
-  Da próxima vez basta repetir o passo 2.
-
-  Dica: crie um arquivo "Abrir Estacao.bat" na pasta do projeto
-  com o conteúdo abaixo e dê dois cliques para abrir:
-
-        @echo off
-        cd /d "%~dp0"
-        start "" /min cmd /c "npm start"
-
-  Se o Node.js foi instalado pelo zip portátil, inclua antes:
-        set PATH=C:\Node;%PATH%
-
-
-============================================================
-MÓDULO 6 - INSTALAR OS EMULADORES
+MÓDULO 4 - INSTALAR OS EMULADORES
 ============================================================
 
   Você só precisa dos emuladores dos consoles que quer usar.
   Baixe cada um pelos links do Módulo 2 e extraia.
 
   Passo a passo geral
-    1. Crie uma pasta só para os emuladores (veja Módulo 7).
+    1. Crie uma pasta só para os emuladores (veja Módulo 5).
     2. Baixe o emulador (versão para Windows 64 bits).
        Prefira a versão PORTÁTIL (zip/7z), que não precisa
        instalar.
@@ -245,7 +189,7 @@ MÓDULO 6 - INSTALAR OS EMULADORES
 
 
 ============================================================
-MÓDULO 7 - ORGANIZAR AS PASTAS
+MÓDULO 5 - ORGANIZAR AS PASTAS
 ============================================================
 
   Sugestão de organização (pode ser no PC ou num pendrive/HD
@@ -281,7 +225,7 @@ MÓDULO 7 - ORGANIZAR AS PASTAS
 
 
 ============================================================
-MÓDULO 8 - PRIMEIRA EXECUÇÃO (ASSISTENTE)
+MÓDULO 6 - PRIMEIRA EXECUÇÃO (ASSISTENTE)
 ============================================================
 
   Na primeira vez que abrir, aparece o assistente:
@@ -307,60 +251,27 @@ MÓDULO 8 - PRIMEIRA EXECUÇÃO (ASSISTENTE)
   Se a unidade externa estiver desconectada, o app avisa e
   tenta de novo sozinho (aperte R para tentar na hora).
   Para refazer tudo do zero, apague o arquivo save.json (fica
-  na pasta "config" do projeto).
+  ao lado do .exe) ou use o botão do assistente nas configurações.
 
 
 ============================================================
-MÓDULO 9 - GERAR O .EXE (EXPERIMENTAL)
+MÓDULO 7 - PROBLEMAS COMUNS
 ============================================================
 
-  ATENÇÃO: o .EXE ainda está em desenvolvimento e teste. Pode
-  haver falhas. Para uso no dia a dia, prefira o Módulo 5.
-
-  Na pasta do projeto:
-
-        npm install
-        npm run build
-
-  O arquivo final fica em:  dist\EstacaoDaEmulacao.exe
-  (versão portátil, não precisa instalar).
-
-  Observações
-    - O primeiro build baixa componentes e pode demorar.
-    - Se travar em "output file is locked for writing (maybe by
-      virus scanner)", o antivírus está segurando o arquivo.
-      Adicione uma exclusão para a pasta do projeto ou pause a
-      proteção em tempo real só durante o build.
-    - O .exe não é assinado digitalmente, então o Windows
-      SmartScreen pode mostrar um aviso na primeira abertura
-      ("Mais informações" > "Executar assim mesmo"). Só faça
-      isso com um .exe que VOCÊ gerou ou que veio do repositório
-      oficial.
-    - Ao usar o .exe, o games.json e o save.json ficam na mesma
-      pasta do .exe.
-
-
-============================================================
-MÓDULO 10 - PROBLEMAS COMUNS
-============================================================
-
-  "node não é reconhecido como comando"
-      Reinicie o PowerShell/PC depois de instalar o Node. Se
-      usou o zip portátil, rode a linha do $env:Path antes.
-
-  "npm install" falha ou fica muito lento
-      Verifique a internet; tente de novo. Evite pastas dentro
-      de OneDrive ou com caminho muito longo.
+  O programa não abre / o Windows bloqueou
+      Clique em "Mais informações" > "Executar assim mesmo" no
+      aviso do SmartScreen. Confira se extraiu a pasta inteira
+      do zip (não rode de dentro do zip).
 
   O jogo aparece, mas não abre
       Confira se o emulador foi achado (assistente). Veja o
-      arquivo launch-log.txt na pasta "config": ele mostra o
+      arquivo launch-log.txt (ao lado do .exe): ele mostra o
       comando que foi executado.
 
   Capa não apareceu
       O app baixa as capas da internet (libretro-thumbnails).
       Sem internet, ou se o nome do arquivo for muito diferente
-      do nome oficial, coloque a imagem em config\covers\
+      do nome oficial, coloque a imagem na pasta covers (ao lado do .exe)
       com o nome <id-do-jogo>.png.
 
   "Unidade externa ... não encontrada"
