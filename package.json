@@ -21,7 +21,9 @@
   "build": {
     "appId": "io.github.estacaodaemulacao.app",
     "productName": "EstacaoDaEmulacao",
-    "directories": { "output": "dist" },
+    "directories": {
+      "output": "dist"
+    },
     "files": [
       "main.js",
       "preload.js",
@@ -32,11 +34,21 @@
       "package.json"
     ],
     "win": {
-      "target": ["portable"],
+      "target": [
+        "portable"
+      ],
       "signAndEditExecutable": false
     },
     "portable": {
       "artifactName": "EstacaoDaEmulacao.exe"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arthurmaliskistempniak-creator/estacao-da-emulacao.git"
+  },
+  "homepage": "https://github.com/arthurmaliskistempniak-creator/estacao-da-emulacao",
+  "bugs": {
+    "url": "https://github.com/arthurmaliskistempniak-creator/estacao-da-emulacao/issues"
   }
 }

@@ -25,7 +25,7 @@ Se um jogo não abrir, veja o `launch-log.txt` (mesma pasta do `save.json`).
 Requisitos: [Node.js](https://nodejs.org) 18+ (recomendado 20 LTS).
 
 ```powershell
-git clone <url-do-repositorio>
+git clone https://github.com/arthurmaliskistempniak-creator/estacao-da-emulacao.git
 cd estacao-da-emulacao
 npm install        # usa o package-lock.json (Electron 33.4.11 fixo)
 npm start          # abre o app (ou: npm run dev)

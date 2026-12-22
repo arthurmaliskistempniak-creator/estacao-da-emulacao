@@ -47,8 +47,11 @@ MÓDULO 2 - QUEM CRIOU
   Criador: :3 - Arthur M.
 
   Projeto independente, feito por um fã de jogos e de
-  emulação. Contribuições e sugestões são bem-vindas depois
-  que o repositório público estiver aberto.
+  emulação. Contribuições e sugestões são bem-vindas.
+
+  Página oficial e código-fonte:
+      https://github.com/arthurmaliskistempniak-creator/estacao-da-emulacao
+  (para sugestões e problemas, use a aba "Issues" do GitHub)
 
 
 ============================================================
