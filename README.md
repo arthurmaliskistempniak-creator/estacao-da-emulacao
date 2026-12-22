@@ -8,7 +8,7 @@ Consoles: **GameCube, 3DS, DS, Wii U, N64, SNES, GBA e PS1** (os emuladores são
 
 ## Como usar (usuário final)
 
-1. Baixe o `EstacaoDaEmulacao.exe` (portátil) e coloque numa pasta.
+1. Vá em **Releases**, baixe o `.zip`, extraia a pasta **inteira** e abra o `EstacaoDaEmulacao.exe` (não precisa instalar nada).
 2. Na primeira execução abre o **assistente de configuração**:
    - **Onde ficam seus jogos?** No PC, ou em pendrive/HD externo (o app acha a unidade pelo *nome*, mesmo se a letra mudar).
    - **Pasta dos emuladores**: o app procura os `.exe` lá dentro (dá pra escolher o `.exe` de cada emulador à mão).
@@ -36,10 +36,10 @@ Para refazer o assistente do zero, apague `config/save.json`.
 ## Gerar o `.exe` portátil
 
 ```powershell
-npm run build
+npm run build:dir
 ```
 
-O arquivo sai em `dist/EstacaoDaEmulacao.exe`. Se o build travar em *"output file is locked for writing"*, é o antivírus: adicione uma exclusão para a pasta do projeto ou pause a proteção em tempo real durante o build.
+O app sai em `dist/win-unpacked/EstacaoDaEmulacao.exe` (para compartilhar, compacte a pasta `win-unpacked` inteira). Existe também `npm run build`, que tenta gerar um `.exe` portátil de arquivo único (experimental, baixa componentes extras). Se o build travar em *"output file is locked for writing"*, é o antivírus: adicione uma exclusão para a pasta do projeto ou pause a proteção em tempo real durante o build.
 
 ## Personalizar (`games.json`)
 

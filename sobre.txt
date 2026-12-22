@@ -321,8 +321,9 @@ MÓDULO 14 - LICENÇA E AVISO LEGAL
 MÓDULO 15 - ESTADO DO PROJETO
 ============================================================
 
-  - Versão do app (modo desenvolvimento): 1.0.0
-  - O arquivo .EXE (versão portátil) já definida
+  - Versão do app: 1.0.0 (primeira release com .EXE, para
+    Windows, na página Releases do GitHub). Por ser a
+    primeira versão, ainda podem existir falhas.
   - Em planejamento: mais pacotes de som, busca e sorteio de
     jogos, modo controle completo, estante com selos
     (lacrado / mais jogados / zerado) e mais consoles.
